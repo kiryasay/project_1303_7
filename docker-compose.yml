@@ -1,0 +1,11 @@
+services:
+  dqn:
+    build: .
+    image: rl-dqn-comparison:latest
+    working_dir: /app
+    volumes:
+      - ./runs:/app/runs
+    command: >
+      sh -c "python -m rl_dqn.compare_dqn --config configs/dqn.yaml
+      && python -m rl_dqn.report_results --runs-dir runs/dqn_compare
+      && cat runs/dqn_compare/results_report.md"
